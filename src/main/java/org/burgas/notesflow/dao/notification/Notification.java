@@ -10,6 +10,28 @@ import java.util.UUID;
 
 @Data
 @Entity
+@NamedEntityGraph(
+        name = "notification-entity-graph",
+        attributeNodes = {
+                @NamedAttributeNode(value = "note", subgraph = "note-subgraph")
+        },
+        subgraphs = {
+                @NamedSubgraph(
+                        name = "note-subgraph",
+                        attributeNodes = {
+                                @NamedAttributeNode(value = "identity", subgraph = "identity-subgraph"),
+                                @NamedAttributeNode(value = "image"),
+                                @NamedAttributeNode(value = "files")
+                        }
+                ),
+                @NamedSubgraph(
+                        name = "identity-subgraph",
+                        attributeNodes = {
+                                @NamedAttributeNode(value = "image")
+                        }
+                )
+        }
+)
 public class Notification implements Dao {
 
     @Id

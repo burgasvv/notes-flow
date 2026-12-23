@@ -15,6 +15,23 @@ import java.util.UUID;
 
 @Data
 @Entity
+@NamedEntityGraph(
+        name = "note-entity-graph",
+        attributeNodes = {
+                @NamedAttributeNode(value = "identity", subgraph = "identity-subgraph"),
+                @NamedAttributeNode(value = "image"),
+                @NamedAttributeNode(value = "files"),
+                @NamedAttributeNode(value = "notification")
+        },
+        subgraphs = {
+                @NamedSubgraph(
+                        name = "identity-subgraph",
+                        attributeNodes = {
+                                @NamedAttributeNode(value = "image")
+                        }
+                )
+        }
+)
 public class Note implements Dao {
 
     @Id
