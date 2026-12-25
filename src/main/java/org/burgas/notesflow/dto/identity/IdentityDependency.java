@@ -10,7 +10,6 @@ public record IdentityDependency(
         UUID id,
         Authority authority,
         String email,
-        String password,
         String phone,
         Boolean status,
         String firstname,

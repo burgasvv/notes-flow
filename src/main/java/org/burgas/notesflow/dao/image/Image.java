@@ -2,13 +2,14 @@ package org.burgas.notesflow.dao.image;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.burgas.notesflow.dao.contract.Dao;
 import org.burgas.notesflow.dao.contract.Part;
 
 import java.util.UUID;
 
 @Data
 @Entity
-public final class Image implements Part {
+public final class Image implements Part, Dao {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)

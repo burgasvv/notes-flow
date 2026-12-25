@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.burgas.notesflow.dao.contract.Dao;
 import org.burgas.notesflow.dao.contract.Part;
 
 import java.time.LocalDateTime;
@@ -12,7 +13,7 @@ import java.util.UUID;
 
 @Data
 @Entity
-public final class File implements Part {
+public final class File implements Part, Dao {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
