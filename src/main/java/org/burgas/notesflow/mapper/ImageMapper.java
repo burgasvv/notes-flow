@@ -14,8 +14,6 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ImageMapper implements PartMapper<Image>, DependencyMapper<Image, ImageDependency> {
 
-    final ImageRepository imageRepository;
-
     @SneakyThrows
     @Override
     public Image toEntity(Part part) {

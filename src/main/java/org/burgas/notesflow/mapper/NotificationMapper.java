@@ -9,7 +9,6 @@ import org.burgas.notesflow.mapper.contract.DependencyMapper;
 import org.burgas.notesflow.mapper.contract.EntityMapper;
 import org.burgas.notesflow.mapper.contract.Mapper;
 import org.burgas.notesflow.mapper.contract.ResponseMapper;
-import org.burgas.notesflow.repository.NotificationRepository;
 import org.springframework.beans.factory.ObjectFactory;
 import org.springframework.stereotype.Component;
 
@@ -23,7 +22,6 @@ public class NotificationMapper implements Mapper,
         DependencyMapper<Notification, NotificationDependency>,
         ResponseMapper<Notification, NotificationResponse> {
 
-    final NotificationRepository notificationRepository;
     private final ObjectFactory<NoteMapper> noteMapperObjectFactory;
 
     private NoteMapper getNoteMapper() {

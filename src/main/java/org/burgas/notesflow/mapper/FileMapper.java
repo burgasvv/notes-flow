@@ -7,7 +7,6 @@ import org.burgas.notesflow.dao.file.File;
 import org.burgas.notesflow.dto.file.FileDependency;
 import org.burgas.notesflow.mapper.contract.DependencyMapper;
 import org.burgas.notesflow.mapper.contract.PartMapper;
-import org.burgas.notesflow.repository.FileRepository;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -15,8 +14,6 @@ import java.time.LocalDateTime;
 @Component
 @RequiredArgsConstructor
 public class FileMapper implements PartMapper<File>, DependencyMapper<File, FileDependency> {
-
-    final FileRepository fileRepository;
 
     @SneakyThrows
     @Override
