@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 
 @Component
 @RequiredArgsConstructor
-public class FileMapper implements PartMapper<File>, DependencyMapper<File, FileDependency> {
+public final class FileMapper implements PartMapper<File>, DependencyMapper<File, FileDependency> {
 
     @SneakyThrows
     @Override

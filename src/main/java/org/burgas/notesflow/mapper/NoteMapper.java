@@ -20,7 +20,7 @@ import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
-public class NoteMapper implements Mapper,
+public final class NoteMapper implements Mapper,
         EntityMapper<NoteRequest, Note>, DependencyMapper<Note, NoteDependency>, ResponseMapper<Note, NoteResponse> {
 
     final NoteRepository noteRepository;

@@ -21,7 +21,7 @@ import java.util.Set;
 
 @Component
 @RequiredArgsConstructor
-public class IdentityMapper implements Mapper,
+public final class IdentityMapper implements Mapper,
         EntityMapper<IdentityRequest, Identity>,
         DependencyMapper<Identity, IdentityDependency>,
         ResponseMapper<Identity, IdentityResponse> {

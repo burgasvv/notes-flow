@@ -17,7 +17,7 @@ import java.util.UUID;
 
 @Component
 @RequiredArgsConstructor
-public class NotificationMapper implements Mapper,
+public final class NotificationMapper implements Mapper,
         EntityMapper<NotificationRequest, Notification>,
         DependencyMapper<Notification, NotificationDependency>,
         ResponseMapper<Notification, NotificationResponse> {

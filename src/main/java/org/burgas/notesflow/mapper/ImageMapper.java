@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class ImageMapper implements PartMapper<Image>, DependencyMapper<Image, ImageDependency> {
+public final class ImageMapper implements PartMapper<Image>, DependencyMapper<Image, ImageDependency> {
 
     @SneakyThrows
     @Override

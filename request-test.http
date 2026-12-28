@@ -1,0 +1,40 @@
+
+
+
+### Identity Requests
+
+
+
+###
+GET /api/v1/identities
+Host: localhost:8000
+
+###
+GET /api/v1/identities/by-id?identityId=9ebba9f5-df55-4ffd-98a2-2b5ae6d5781b
+Host: localhost:8000
+
+###
+POST /api/v1/identities/create
+Host: localhost:8000
+Content-Type: application/json
+
+{
+    "authority": "ADMIN",
+    "email": "burgasvv@gmail.com",
+    "password": "burgasvv",
+    "phone": "+79456321278",
+    "status": true,
+    "firstname": "Бургас",
+    "lastname": "Вячеслав",
+    "patronymic": "Васильевич"
+}
+
+###
+PUT /api/v1/identities/update
+Host: localhost:8000
+Content-Type: application/json
+
+{
+    "id": "9ebba9f5-df55-4ffd-98a2-2b5ae6d5781b",
+    "phone": "+79634526396"
+}
