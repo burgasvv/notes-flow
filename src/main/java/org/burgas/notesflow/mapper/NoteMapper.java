@@ -47,8 +47,10 @@ public final class NoteMapper implements Mapper,
 
     @Override
     public Note toEntity(NoteRequest request) {
-        return noteRepository.findById(handleData(request.id(), new UUID(0,0)))
+        return noteRepository.findById(handleData(request.id(), new UUID(0, 0)))
                 .map(note -> {
+                    if (note.getNotification() != null)
+                        throw new IllegalArgumentException("Note can't be updated, notification is not null");
                     note.setTitle(handleData(request.title(), note.getTitle()));
                     note.setDescription(handleData(request.description(), note.getDescription()));
                     note.setTime(handleData(request.time(), note.getTime()));
@@ -81,7 +83,8 @@ public final class NoteMapper implements Mapper,
                 entity.getCreatedAt(),
                 entity.getTime(),
                 getImageMapper().toDependency(entity.getImage()),
-                entity.getFiles().parallelStream().map(file -> getFileMapper().toDependency(file)).toList()
+                entity.getFiles().parallelStream().map(file -> getFileMapper().toDependency(file)).toList(),
+                getIdentityMapper().toDependency(entity.getIdentity())
         );
     }
 

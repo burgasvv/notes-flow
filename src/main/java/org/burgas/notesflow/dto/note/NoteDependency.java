@@ -2,6 +2,7 @@ package org.burgas.notesflow.dto.note;
 
 import org.burgas.notesflow.dto.contract.Dependency;
 import org.burgas.notesflow.dto.file.FileDependency;
+import org.burgas.notesflow.dto.identity.IdentityDependency;
 import org.burgas.notesflow.dto.image.ImageDependency;
 
 import java.time.LocalDateTime;
@@ -15,6 +16,7 @@ public record NoteDependency(
         LocalDateTime createdAt,
         LocalDateTime time,
         ImageDependency image,
-        List<FileDependency> files
+        List<FileDependency> files,
+        IdentityDependency identity
 ) implements Dependency {
 }

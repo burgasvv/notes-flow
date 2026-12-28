@@ -76,6 +76,12 @@ public class Note implements Dao {
         }
     }
 
+    public void removeFile(File file) {
+        if (this.files != null && file != null) {
+            this.files.remove(file);
+        }
+    }
+
     @OneToOne(mappedBy = "note", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private Notification notification;
 }

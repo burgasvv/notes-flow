@@ -8,5 +8,5 @@ public interface FileOps {
 
     void uploadFile(UUID entityId, Part part);
 
-    void removeFile(UUID entityId);
+    void removeFile(UUID entityId, UUID fileId);
 }

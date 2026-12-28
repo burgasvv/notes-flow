@@ -39,6 +39,7 @@ public class Identity implements Dao {
     private UUID id;
 
     @Column(name = "authority")
+    @Enumerated(value = EnumType.STRING)
     private Authority authority;
 
     @Column(name = "email")
