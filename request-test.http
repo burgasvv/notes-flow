@@ -38,3 +38,29 @@ Content-Type: application/json
     "id": "9ebba9f5-df55-4ffd-98a2-2b5ae6d5781b",
     "phone": "+79634526396"
 }
+
+
+
+### Note Requests
+
+
+
+###
+GET /api/v1/notes
+Host: localhost:8000
+
+###
+GET /api/v1/notes/by-id?noteId=b9870d8b-5eed-4938-af0d-64641354a341
+Host: localhost:8000
+
+###
+POST /api/v1/notes/create
+Host: localhost:8000
+Content-Type: application/json
+
+{
+    "title": "Сходить в магазин за продуктами",
+    "description": "Купить хлеба, молока, куфира, помидор, фркутовый сок",
+    "time": "2026-12-29T12:50:00",
+    "identityId": "9ebba9f5-df55-4ffd-98a2-2b5ae6d5781b"
+}

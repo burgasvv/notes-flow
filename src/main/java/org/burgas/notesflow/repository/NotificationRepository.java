@@ -18,4 +18,7 @@ public interface NotificationRepository extends JpaRepository<Notification, UUID
     @Override
     @EntityGraph(value = "notification-entity-graph")
     @NonNull List<Notification> findAll();
+
+    @EntityGraph(value = "notification-entity-graph")
+    List<Notification> findAllByNoteIdentityIdOrderByCreatedAtAsc(UUID identityId);
 }
