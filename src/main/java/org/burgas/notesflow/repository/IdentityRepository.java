@@ -18,4 +18,7 @@ public interface IdentityRepository extends JpaRepository<Identity, UUID> {
     @Override
     @EntityGraph(value = "identity-entity-graph")
     @NonNull List<Identity> findAll();
+
+    @EntityGraph(value = "identity-entity-graph")
+    Optional<Identity> findByEmail(String email);
 }

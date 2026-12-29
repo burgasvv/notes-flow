@@ -14,6 +14,7 @@ import org.burgas.notesflow.repository.IdentityRepository;
 import org.burgas.notesflow.service.contract.CrudOps;
 import org.burgas.notesflow.service.contract.ImageOps;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
@@ -33,6 +34,7 @@ public class IdentityService implements CacheHandler<IdentityResponse>, CrudOps<
     private final IdentityMapper identityMapper;
     private final IdentityRepository identityRepository;
     private final ImageService imageService;
+    private final PasswordEncoder passwordEncoder;
 
     private final RedisTemplate<String, IdentityResponse> identityRedisTemplate;
     private final RedisTemplate<String, NoteResponse> noteRedisTemplate;
@@ -136,10 +138,10 @@ public class IdentityService implements CacheHandler<IdentityResponse>, CrudOps<
         if (identityRequest.password() == null) throw new IllegalArgumentException("Identity new password is null");
 
         Identity identity = findEntity(identityRequest.id());
-        if (identityRequest.password().equals(identity.getPassword()))
+        if (passwordEncoder.matches(identityRequest.password(), identity.getPassword()))
             throw new IllegalArgumentException("Passwords matched");
 
-        identity.setPassword(identityRequest.password());
+        identity.setPassword(passwordEncoder.encode(identityRequest.password()));
         IdentityResponse identityResponse = identityMapper.toResponse(identity);
         handleCache(identityResponse);
     }

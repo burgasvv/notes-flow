@@ -1,6 +1,26 @@
 
 
 
+### Auth Requests
+
+
+
+###
+POST /api/v1/auth/login
+Host: localhost:8000
+Content-Type: application/json
+
+{
+    "email": "burgasvv@gmail.com",
+    "password": "burgasvv"
+}
+
+###
+POST /api/v1/auth/logout
+Host: localhost:8000
+
+
+
 ### Identity Requests
 
 

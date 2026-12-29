@@ -23,7 +23,7 @@ public class NoteRouter {
                         .POST("/upload-image", noteHandler::uploadNoteImage)
                         .DELETE("/remove-image", noteHandler::removeNoteImage)
                         .POST("/upload-file", noteHandler::uploadNoteFile)
-                        .DELETE("/remove-image", noteHandler::removeNoteFile)
+                        .DELETE("/remove-file", noteHandler::removeNoteFile)
                         .onError(Throwable.class, exceptionHandler::throwException)
                         .build()
         ).build();

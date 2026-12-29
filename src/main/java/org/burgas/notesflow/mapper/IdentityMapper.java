@@ -13,6 +13,7 @@ import org.burgas.notesflow.mapper.contract.Mapper;
 import org.burgas.notesflow.mapper.contract.ResponseMapper;
 import org.burgas.notesflow.repository.IdentityRepository;
 import org.springframework.beans.factory.ObjectFactory;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.util.LinkedHashSet;
@@ -30,6 +31,7 @@ public final class IdentityMapper implements Mapper,
     private final ObjectFactory<ImageMapper> imageMapperObjectFactory;
     private final ObjectFactory<NoteMapper> noteMapperObjectFactory;
     private final ObjectFactory<NotificationMapper> notificationMapperObjectFactory;
+    private final PasswordEncoder passwordEncoder;
 
     private ImageMapper getImageMapper() {
         return imageMapperObjectFactory.getObject();
@@ -67,7 +69,9 @@ public final class IdentityMapper implements Mapper,
         Identity newIdentity = new Identity();
         newIdentity.setAuthority(handleDataException(request.authority(), "Authority is null"));
         newIdentity.setEmail(handleDataException(request.email(), "Email is null"));
-        newIdentity.setPassword(handleDataException(request.password(), "Password is null"));
+        newIdentity.setPassword(passwordEncoder.encode(
+                handleDataException(request.password(), "Password is null")
+        ));
         newIdentity.setPhone(handleDataException(request.phone(), "Phone is null"));
         newIdentity.setStatus(handleData(request.status(), true));
         newIdentity.setFirstname(handleDataException(request.firstname(), "Firstname is null"));

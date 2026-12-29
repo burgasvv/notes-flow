@@ -2,6 +2,9 @@
 server:
   port: 8000
   address: 0.0.0.0
+  servlet:
+    session:
+      timeout: 24h
 spring:
   application:
     name: notes-flow
@@ -41,3 +44,6 @@ logging:
     org.springframework.orm.jpa: DEBUG
     org.hibernate.SQL: DEBUG
     org.hibernate.orm.jdbc.bind: TRACE
+jwt:
+  secret: "dGhpcyBpcyBhIHZlcnkgc2VjdXJlIGFuZCBsb25nIHNlY3JldCBrZXkgZm9yIG5vdGVzZmxvdyBqd3Q="
+  expiration: 86400000
