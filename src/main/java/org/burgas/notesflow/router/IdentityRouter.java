@@ -1,5 +1,6 @@
 package org.burgas.notesflow.router;
 
+import org.burgas.notesflow.filter.IdentityFilter;
 import org.burgas.notesflow.handler.ExceptionHandler;
 import org.burgas.notesflow.handler.IdentityHandler;
 import org.springframework.context.annotation.Bean;
@@ -12,9 +13,12 @@ import org.springframework.web.servlet.function.ServerResponse;
 public class IdentityRouter {
 
     @Bean
-    public RouterFunction<ServerResponse> identityRoutes(IdentityHandler identityHandler, ExceptionHandler exceptionHandler) {
+    public RouterFunction<ServerResponse> identityRoutes(
+            IdentityHandler identityHandler, ExceptionHandler exceptionHandler, IdentityFilter identityFilter
+    ) {
         return RouterFunctions.route().path(
                 "/api/v1/identities", builder -> builder
+                        .filter(identityFilter)
                         .GET("", identityHandler::getIdentities)
                         .GET("/by-id", identityHandler::getIdentityById)
                         .POST("/create", identityHandler::createIdentity)

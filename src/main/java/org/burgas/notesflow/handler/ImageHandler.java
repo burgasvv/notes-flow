@@ -20,7 +20,9 @@ public final class ImageHandler {
     private final ImageService imageService;
 
     public ServerResponse getImageById(ServerRequest serverRequest) {
-        UUID imageId = UUID.fromString(serverRequest.param("imageId").orElseThrow());
+        UUID imageId = UUID.fromString(serverRequest.param("imageId").orElseThrow(
+                () -> new IllegalArgumentException("imageId is null")
+        ));
         Image image = imageService.findEntity(imageId);
         return ServerResponse
                 .status(HttpStatus.OK)

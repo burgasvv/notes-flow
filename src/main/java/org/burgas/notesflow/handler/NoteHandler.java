@@ -27,7 +27,9 @@ public final class NoteHandler {
     }
 
     public ServerResponse getNoteById(ServerRequest serverRequest) {
-        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow());
+        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow(
+                () -> new IllegalArgumentException("noteId is null")
+        ));
         return ServerResponse
                 .status(HttpStatus.OK)
                 .contentType(MediaType.APPLICATION_JSON)
@@ -36,7 +38,9 @@ public final class NoteHandler {
 
     @SneakyThrows
     public ServerResponse createNote(ServerRequest serverRequest) {
-        var note = noteService.create(serverRequest.body(NoteRequest.class));
+        NoteRequest noteRequest = (NoteRequest) serverRequest.attribute("noteRequest")
+                .orElseThrow(() -> new IllegalArgumentException("NoteRequest attribute is null"));
+        var note = noteService.create(noteRequest);
         return ServerResponse
                 .status(HttpStatus.OK)
                 .contentType(MediaType.APPLICATION_JSON)
@@ -45,7 +49,9 @@ public final class NoteHandler {
 
     @SneakyThrows
     public ServerResponse updateNote(ServerRequest serverRequest) {
-        var note = noteService.update(serverRequest.body(NoteRequest.class));
+        NoteRequest noteRequest = (NoteRequest) serverRequest.attribute("noteRequest")
+                .orElseThrow(() -> new IllegalArgumentException("NoteRequest attribute is null"));
+        var note = noteService.update(noteRequest);
         return ServerResponse
                 .status(HttpStatus.OK)
                 .contentType(MediaType.APPLICATION_JSON)
@@ -53,36 +59,48 @@ public final class NoteHandler {
     }
 
     public ServerResponse deleteNote(ServerRequest serverRequest) {
-        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow());
+        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow(
+                () -> new IllegalArgumentException("noteId is null")
+        ));
         noteService.delete(noteId);
         return ServerResponse.noContent().build();
     }
 
     @SneakyThrows
     public ServerResponse uploadNoteImage(ServerRequest serverRequest) {
-        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow());
+        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow(
+                () -> new IllegalArgumentException("noteId is null")
+        ));
         Part image = serverRequest.multipartData().getFirst("image");
         noteService.uploadImage(noteId, image);
         return ServerResponse.ok().build();
     }
 
     public ServerResponse removeNoteImage(ServerRequest serverRequest) {
-        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow());
+        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow(
+                () -> new IllegalArgumentException("noteId is null")
+        ));
         noteService.removeImage(noteId);
         return ServerResponse.ok().build();
     }
 
     @SneakyThrows
     public ServerResponse uploadNoteFile(ServerRequest serverRequest) {
-        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow());
+        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow(
+                () -> new IllegalArgumentException("noteId is null")
+        ));
         Part file = serverRequest.multipartData().getFirst("file");
         noteService.uploadFile(noteId, file);
         return ServerResponse.ok().build();
     }
 
     public ServerResponse removeNoteFile(ServerRequest serverRequest) {
-        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow());
-        var fileId = UUID.fromString(serverRequest.param("fileId").orElseThrow());
+        var noteId = UUID.fromString(serverRequest.param("noteId").orElseThrow(
+                () -> new IllegalArgumentException("noteId is null")
+        ));
+        var fileId = UUID.fromString(serverRequest.param("fileId").orElseThrow(
+                () -> new IllegalArgumentException("fileId is null")
+        ));
         noteService.removeFile(noteId, fileId);
         return ServerResponse.ok().build();
     }

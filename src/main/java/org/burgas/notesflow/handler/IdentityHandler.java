@@ -27,7 +27,10 @@ public final class IdentityHandler {
     }
 
     public ServerResponse getIdentityById(ServerRequest serverRequest) {
-        var identity = identityService.findById(UUID.fromString(serverRequest.param("identityId").orElseThrow()));
+        UUID identityId = UUID.fromString(serverRequest.param("identityId").orElseThrow(
+                () -> new IllegalArgumentException("identityId is null")
+        ));
+        var identity = identityService.findById(identityId);
         return ServerResponse
                 .status(HttpStatus.OK)
                 .contentType(MediaType.APPLICATION_JSON)
@@ -45,7 +48,9 @@ public final class IdentityHandler {
 
     @SneakyThrows
     public ServerResponse updateIdentity(ServerRequest serverRequest) {
-        var identity = identityService.update(serverRequest.body(IdentityRequest.class));
+        IdentityRequest identityRequest = (IdentityRequest) serverRequest.attribute("identityRequest")
+                .orElseThrow(() -> new IllegalArgumentException("IdentityRequest is null"));
+        var identity = identityService.update(identityRequest);
         return ServerResponse
                 .status(HttpStatus.OK)
                 .contentType(MediaType.APPLICATION_JSON)
@@ -53,14 +58,18 @@ public final class IdentityHandler {
     }
 
     public ServerResponse deleteIdentity(ServerRequest serverRequest) {
-        var identityId = UUID.fromString(serverRequest.param("identityId").orElseThrow());
+        UUID identityId = UUID.fromString(serverRequest.param("identityId").orElseThrow(
+                () -> new IllegalArgumentException("identityId is null")
+        ));
         identityService.delete(identityId);
         return ServerResponse.noContent().build();
     }
 
     @SneakyThrows
     public ServerResponse changeIdentityPassword(ServerRequest serverRequest) {
-        identityService.changePassword(serverRequest.body(IdentityRequest.class));
+        IdentityRequest identityRequest = (IdentityRequest) serverRequest.attribute("identityRequest")
+                .orElseThrow(() -> new IllegalArgumentException("IdentityRequest is null"));
+        identityService.changePassword(identityRequest);
         return ServerResponse.ok().build();
     }
 
@@ -72,14 +81,18 @@ public final class IdentityHandler {
 
     @SneakyThrows
     public ServerResponse uploadIdentityImage(ServerRequest serverRequest) {
-        var identityId = UUID.fromString(serverRequest.param("identityId").orElseThrow());
+        UUID identityId = UUID.fromString(serverRequest.param("identityId").orElseThrow(
+                () -> new IllegalArgumentException("identityId is null")
+        ));
         var imagePart = serverRequest.multipartData().getFirst("image");
         identityService.uploadImage(identityId, imagePart);
         return ServerResponse.ok().build();
     }
 
     public ServerResponse removeIdentityImage(ServerRequest serverRequest) {
-        var identityId = UUID.fromString(serverRequest.param("identityId").orElseThrow());
+        UUID identityId = UUID.fromString(serverRequest.param("identityId").orElseThrow(
+                () -> new IllegalArgumentException("identityId is null")
+        ));
         identityService.removeImage(identityId);
         return ServerResponse.ok().build();
     }

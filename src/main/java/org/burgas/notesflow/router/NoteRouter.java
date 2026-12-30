@@ -1,5 +1,6 @@
 package org.burgas.notesflow.router;
 
+import org.burgas.notesflow.filter.NoteFilter;
 import org.burgas.notesflow.handler.ExceptionHandler;
 import org.burgas.notesflow.handler.NoteHandler;
 import org.springframework.context.annotation.Bean;
@@ -12,9 +13,10 @@ import org.springframework.web.servlet.function.ServerResponse;
 public class NoteRouter {
 
     @Bean
-    public RouterFunction<ServerResponse> noteRoutes(NoteHandler noteHandler, ExceptionHandler exceptionHandler) {
+    public RouterFunction<ServerResponse> noteRoutes(NoteHandler noteHandler, ExceptionHandler exceptionHandler, NoteFilter noteFilter) {
         return RouterFunctions.route().path(
                 "/api/v1/notes", builder -> builder
+                        .filter(noteFilter)
                         .GET("", noteHandler::getNotes)
                         .GET("/by-id", noteHandler::getNoteById)
                         .POST("/create", noteHandler::createNote)

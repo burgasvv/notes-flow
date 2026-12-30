@@ -20,7 +20,9 @@ public final class FileHandler {
     private final FileService fileService;
 
     public ServerResponse getFileById(ServerRequest serverRequest) {
-        var fileId = UUID.fromString(serverRequest.param("fileId").orElseThrow());
+        var fileId = UUID.fromString(serverRequest.param("fileId").orElseThrow(
+                () -> new IllegalArgumentException("fileId is null")
+        ));
         File file = fileService.findEntity(fileId);
         return ServerResponse
                 .status(HttpStatus.OK)
