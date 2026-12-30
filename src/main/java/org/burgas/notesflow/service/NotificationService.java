@@ -27,8 +27,8 @@ public class NotificationService implements CollectionOps<NotificationResponse>,
     private final NotificationRepository notificationRepository;
     private final NotificationMapper notificationMapper;
 
-    public List<NotificationResponse> findAllByIdentityId(UUID identityId) {
-        return notificationRepository.findAllByNoteIdentityIdOrderByCreatedAtAsc(identityId)
+    public List<NotificationResponse> findUnreadByIdentityId(UUID identityId) {
+        return notificationRepository.findAllByNoteIdentityIdAndIsReadFalseOrderByCreatedAtAsc(identityId)
                 .stream()
                 .map(notificationMapper::toResponse)
                 .toList();
@@ -58,5 +58,33 @@ public class NotificationService implements CollectionOps<NotificationResponse>,
     public NotificationResponse create(NotificationRequest request) {
         Notification notification = notificationRepository.save(notificationMapper.toEntity(request));
         return notificationMapper.toResponse(notification);
+    }
+
+    @Transactional(
+            isolation = Isolation.READ_COMMITTED,
+            propagation = Propagation.REQUIRED,
+            rollbackFor = Throwable.class
+    )
+    public NotificationResponse markAsRead(UUID notificationId) {
+        Notification notification = findEntity(notificationId);
+        if (Boolean.TRUE.equals(notification.getIsRead())) {
+            throw new IllegalArgumentException("Notification is already marked as read");
+        }
+        notification.setIsRead(true);
+        return notificationMapper.toResponse(notification);
+    }
+
+    @Transactional(
+            isolation = Isolation.READ_COMMITTED,
+            propagation = Propagation.REQUIRED,
+            rollbackFor = Throwable.class
+    )
+    public void markAllAsRead(UUID identityId) {
+        List<Notification> unread = notificationRepository
+                .findAllByNoteIdentityIdAndIsReadFalseOrderByCreatedAtAsc(identityId);
+        if (unread.isEmpty()) {
+            return;
+        }
+        notificationRepository.markAllAsReadByIdentityId(identityId);
     }
 }

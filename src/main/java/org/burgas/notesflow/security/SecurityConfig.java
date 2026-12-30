@@ -48,7 +48,10 @@ public class SecurityConfig {
                                 "/api/v1/notes/delete", "/api/v1/notes/upload-image", "/api/v1/notes/remove-image",
                                 "/api/v1/notes/upload-file", "/api/v1/notes/remove-file",
 
-                                "/api/v1/notifications/by-id", "/api/v1/notifications/ws/by-identity"
+                                "/api/v1/notifications/by-id",
+                                "/api/v1/notifications/read",
+                                "/api/v1/notifications/read-all",
+                                "/api/v1/notifications/ws/by-identity"
                         )
                         .hasAnyAuthority("ADMIN", "USER")
                         .requestMatchers(

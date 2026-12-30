@@ -4,6 +4,9 @@ import org.burgas.notesflow.dao.notification.Notification;
 import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,5 +23,9 @@ public interface NotificationRepository extends JpaRepository<Notification, UUID
     @NonNull List<Notification> findAll();
 
     @EntityGraph(value = "notification-entity-graph")
-    List<Notification> findAllByNoteIdentityIdOrderByCreatedAtAsc(UUID identityId);
+    List<Notification> findAllByNoteIdentityIdAndIsReadFalseOrderByCreatedAtAsc(UUID identityId);
+
+    @Modifying
+    @Query("update Notification n set n.isRead = true where n.note.identity.id = :identityId and n.isRead = false")
+    void markAllAsReadByIdentityId(@Param("identityId") UUID identityId);
 }

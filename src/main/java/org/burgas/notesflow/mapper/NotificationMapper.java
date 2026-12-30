@@ -33,8 +33,9 @@ public final class NotificationMapper implements Mapper,
         var newNotification = new Notification();
         newNotification.setDescription(handleDataException(request.description(), "Description is null"));
         newNotification.setCreatedAt(LocalDateTime.now());
+        newNotification.setIsRead(handleData(request.isRead(), false));
         var note = getNoteMapper().noteRepository
-                .findById(handleData(request.noteId(), new UUID(0,0)))
+                .findById(handleData(request.noteId(), new UUID(0, 0)))
                 .orElse(null);
         newNotification.setNote(handleDataException(note, "Note is null"));
         return newNotification;
@@ -43,13 +44,23 @@ public final class NotificationMapper implements Mapper,
     @Override
     public NotificationDependency toDependency(Notification entity) {
         if (entity == null) return null;
-        return new NotificationDependency(entity.getId(), entity.getDescription(), entity.getCreatedAt());
+        return new NotificationDependency(
+                entity.getId(),
+                entity.getDescription(),
+                entity.getCreatedAt(),
+                entity.getIsRead()
+        );
     }
 
     @Override
     public NotificationResponse toResponse(Notification entity) {
         if (entity == null) return null;
         return new NotificationResponse(
-                entity.getId(), getNoteMapper().toDependency(entity.getNote()), entity.getDescription(), entity.getCreatedAt());
+                entity.getId(),
+                getNoteMapper().toDependency(entity.getNote()),
+                entity.getDescription(),
+                entity.getCreatedAt(),
+                entity.getIsRead()
+        );
     }
 }

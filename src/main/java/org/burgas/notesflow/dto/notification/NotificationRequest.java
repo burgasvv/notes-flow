@@ -7,6 +7,7 @@ import java.util.UUID;
 public record NotificationRequest(
         UUID id,
         UUID noteId,
-        String description
+        String description,
+        Boolean isRead
 ) implements Request {
 }

@@ -69,7 +69,7 @@ public class NotificationWebSocketHandler extends TextWebSocketHandler {
     }
 
     private void sendExistingNotifications(WebSocketSession session, UUID identityId) {
-        List<NotificationResponse> existingNotifications = notificationService.findAllByIdentityId(identityId);
+        List<NotificationResponse> existingNotifications = notificationService.findUnreadByIdentityId(identityId);
         for (NotificationResponse notification : existingNotifications) {
             sendToSession(session, notification);
         }

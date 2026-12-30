@@ -8,6 +8,7 @@ import java.util.UUID;
 public record NotificationDependency(
         UUID id,
         String description,
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+        Boolean isRead
 ) implements Dependency {
 }

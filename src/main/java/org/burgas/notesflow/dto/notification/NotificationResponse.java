@@ -10,6 +10,7 @@ public record NotificationResponse(
         UUID id,
         NoteDependency note,
         String description,
-        LocalDateTime createdAt
+        LocalDateTime createdAt,
+        Boolean isRead
 ) implements Response {
 }

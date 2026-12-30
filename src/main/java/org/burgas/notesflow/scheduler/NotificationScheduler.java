@@ -33,7 +33,8 @@ public class NotificationScheduler {
                 NotificationRequest request = new NotificationRequest(
                         null,
                         note.getId(),
-                        "Напоминание по заметке: " + note.getTitle()
+                        "Напоминание по заметке: " + note.getTitle(),
+                        false
                 );
                 NotificationResponse response = notificationService.create(request);
 

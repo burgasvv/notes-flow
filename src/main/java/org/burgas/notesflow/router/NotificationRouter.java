@@ -17,6 +17,8 @@ public class NotificationRouter {
                 "/api/v1/notifications", builder -> builder
                         .GET("", notificationHandler::getNotifications)
                         .GET("/by-id", notificationHandler::getNotificationById)
+                        .PUT("/read", notificationHandler::markAsRead)
+                        .PUT("/read-all", notificationHandler::markAllAsRead)
                         .onError(Throwable.class, exceptionHandler::throwException)
                         .build()
         ).build();

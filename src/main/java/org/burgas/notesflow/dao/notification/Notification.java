@@ -48,4 +48,7 @@ public class Notification implements Dao {
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
+
+    @Column(name = "is_read")
+    private Boolean isRead = false;
 }
