@@ -6,9 +6,11 @@ import org.burgas.notesflow.dto.identity.IdentityRequest;
 import org.burgas.notesflow.service.IdentityService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.function.ServerRequest;
 import org.springframework.web.servlet.function.ServerResponse;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.UUID;
 
@@ -17,6 +19,8 @@ import java.util.UUID;
 public final class IdentityHandler {
 
     private final IdentityService identityService;
+    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final ObjectMapper objectMapper;
 
     public ServerResponse getIdentities(ServerRequest ignoreServerRequest) {
         var identities = identityService.findAll();
@@ -40,6 +44,7 @@ public final class IdentityHandler {
     @SneakyThrows
     public ServerResponse createIdentity(ServerRequest serverRequest) {
         var newIdentity = identityService.create(serverRequest.body(IdentityRequest.class));
+        kafkaTemplate.send("identity-topic", "create-identity", objectMapper.writeValueAsString(newIdentity));
         return ServerResponse
                 .status(HttpStatus.OK)
                 .contentType(MediaType.APPLICATION_JSON)

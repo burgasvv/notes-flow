@@ -8,8 +8,10 @@ import org.burgas.notesflow.dto.notification.NotificationResponse;
 import org.burgas.notesflow.repository.NoteRepository;
 import org.burgas.notesflow.service.NotificationService;
 import org.burgas.notesflow.websocket.NotificationWebSocketHandler;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -23,6 +25,8 @@ public class NotificationScheduler {
     private final NoteRepository noteRepository;
     private final NotificationService notificationService;
     private final NotificationWebSocketHandler webSocketHandler;
+    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final ObjectMapper objectMapper;
 
     @Scheduled(fixedDelay = 1000)
     public void processDueNotes() {
@@ -37,8 +41,8 @@ public class NotificationScheduler {
                         false
                 );
                 NotificationResponse response = notificationService.create(request);
-
                 if (note.getIdentity() != null) {
+                    kafkaTemplate.send("notification-topic", "create-notification", objectMapper.writeValueAsString(response));
                     UUID identityId = note.getIdentity().getId();
                     webSocketHandler.sendNotificationToUser(identityId, response);
                 }

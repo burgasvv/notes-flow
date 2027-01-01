@@ -7,9 +7,11 @@ import org.burgas.notesflow.dto.note.NoteRequest;
 import org.burgas.notesflow.service.NoteService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.function.ServerRequest;
 import org.springframework.web.servlet.function.ServerResponse;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.UUID;
 
@@ -18,6 +20,8 @@ import java.util.UUID;
 public final class NoteHandler {
 
     private final NoteService noteService;
+    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final ObjectMapper objectMapper;
 
     public ServerResponse getNotes(ServerRequest ignoredServerRequest) {
         return ServerResponse
@@ -41,6 +45,7 @@ public final class NoteHandler {
         NoteRequest noteRequest = (NoteRequest) serverRequest.attribute("noteRequest")
                 .orElseThrow(() -> new IllegalArgumentException("NoteRequest attribute is null"));
         var note = noteService.create(noteRequest);
+        kafkaTemplate.send("note-topic", "create-note", objectMapper.writeValueAsString(note));
         return ServerResponse
                 .status(HttpStatus.OK)
                 .contentType(MediaType.APPLICATION_JSON)
