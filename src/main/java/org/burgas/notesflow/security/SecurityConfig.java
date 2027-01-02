@@ -33,7 +33,10 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/api/v1/auth/login", "/api/v1/identities/create"
+                                "/api/v1/auth/login",
+                                "/api/v1/identities/create",
+
+                                "/v3/api-docs/**", "/swagger-ui/**", "/swagger"
                         ).permitAll()
                         .requestMatchers(
                                 "/api/v1/auth/logout",
